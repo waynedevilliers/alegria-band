@@ -4,7 +4,10 @@ import { useState } from 'react';
 import { content } from '@/data/content';
 
 export function TermineSection() {
-  const [expandedYear, setExpandedYear] = useState<number | null>(2026);
+  // Newest year is listed first and open by default.
+  const [expandedYear, setExpandedYear] = useState<number | null>(
+    content.termine.years[0]?.year ?? null
+  );
 
   return (
     <section
@@ -24,9 +27,14 @@ export function TermineSection() {
             key={yearData.year}
             className="group rounded-lg border border-sand/70 bg-white"
             open={expandedYear === yearData.year}
-            onToggle={(e) =>
-              setExpandedYear(e.currentTarget.open ? yearData.year : null)
-            }
+            onToggle={(e) => {
+              const isOpen = e.currentTarget.open;
+              // A year closed programmatically (because another one opened)
+              // also fires toggle; only clear state if this year is the open one.
+              setExpandedYear((prev) =>
+                isOpen ? yearData.year : prev === yearData.year ? null : prev
+              );
+            }}
           >
             <summary className="flex cursor-pointer items-center gap-3 px-6 py-4 font-semibold text-ink hover:bg-cream transition-colors">
               <span className="transition-transform group-open:rotate-90">›</span>
