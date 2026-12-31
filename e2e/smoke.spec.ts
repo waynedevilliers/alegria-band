@@ -61,10 +61,32 @@ test.describe('Alegría! Website Smoke Tests', () => {
     const count = await details.count();
     expect(count).toBeGreaterThan(0);
 
-    // Check that 2026 is open by default
+    // Newest year (first in list) is open by default
     const firstDetails = details.first();
+    await expect(firstDetails.locator('summary')).toContainText('Termine 2027 (8 Events)');
     const isOpen = await firstDetails.evaluate((el) => el.hasAttribute('open'));
     expect(isOpen).toBe(true);
+  });
+
+  test('termine accordion keeps the clicked year open', async ({ page }) => {
+    await page.goto('/#termine');
+
+    const details = page.locator('#termine details');
+    const first = details.nth(0);
+    const second = details.nth(1);
+
+    await second.locator('summary').click();
+    // Let toggle events from the programmatic close settle
+    await page.waitForTimeout(300);
+
+    await expect(second).toHaveAttribute('open', '');
+    await expect(first).not.toHaveAttribute('open', '');
+
+    await first.locator('summary').click();
+    await page.waitForTimeout(300);
+
+    await expect(first).toHaveAttribute('open', '');
+    await expect(second).not.toHaveAttribute('open', '');
   });
 
   test('fotos section carousel works', async ({ page }) => {
