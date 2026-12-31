@@ -1,4 +1,9 @@
 @import "tailwindcss";
+/* Photo lightbox styles live here (not in fotos-section.tsx) so they are in the
+   same file as Tailwind and keep their priority over it after the cascade
+   layers are flattened for older browsers (see postcss.config.mjs). */
+@import "yet-another-react-lightbox/styles.css";
+@import "yet-another-react-lightbox/plugins/thumbnails.css";
 
 @theme {
   /* Extracted from Alegría! logo */

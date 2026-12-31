@@ -19,6 +19,7 @@
     "yet-another-react-lightbox": "3.32.2"
   },
   "devDependencies": {
+    "@csstools/postcss-cascade-layers": "5.0.2",
     "@playwright/test": "^1.62.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^22.10.1",
@@ -31,5 +32,12 @@
     "postcss": "^8.5.1",
     "prettier": "^3.2.5",
     "typescript": "npm:@typescript/typescript6@6.0.2"
-  }
+  },
+  "browserslist": [
+    "chrome >= 88",
+    "edge >= 88",
+    "firefox >= 78",
+    "safari >= 14",
+    "ios_saf >= 14"
+  ]
 }
