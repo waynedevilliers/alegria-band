@@ -16,8 +16,8 @@ test.describe('Alegría! Website Smoke Tests', () => {
   test('all main sections render and are in DOM', async ({ page }) => {
     await page.goto('/');
 
-    // Check hero section
-    await expect(page.locator('h1')).toContainText('Alegría!');
+    // Hero has separate mobile and desktop headings; check the visible one
+    await expect(page.locator('h1').filter({ visible: true })).toContainText('Alegría!');
 
     // Check all section IDs exist
     await expect(page.locator('#bandvorstellung')).toBeTruthy();
