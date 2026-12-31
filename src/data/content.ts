@@ -107,13 +107,74 @@ export const content = {
     intro: "Hier finden Sie unsere öffentlichen Termine für das laufende Jahr.",
     years: [
       {
+        year: 2027,
+        events: [
+          {
+            date: "Fr., 01. Januar",
+            time: "17:00 – 20:30 Uhr",
+            city: "Volkach",
+            venue: "Winterzauber",
+            address: "97332 Volkach",
+          },
+          {
+            date: "Sa., 20. März",
+            time: "ab 19:00 Uhr",
+            city: "Bad Neustadt an der Saale",
+            venue: "Honky Tonk",
+            address: "97616 Bad Neustadt an der Saale",
+          },
+          {
+            date: "Sa., 01. Mai",
+            time: "12:00 – 17:00 Uhr",
+            city: "Nordheim am Main",
+            venue: "Tag der Inselweinmacher, DIVINO Innenhof",
+            address: "97334 Nordheim am Main",
+          },
+          {
+            date: "Sa., 15. Mai",
+            time: "19:00 – 23:30 Uhr",
+            city: "Rödelsee",
+            venue: "Pfingsthoffest, Weingut Hemberger",
+            address: "Aussiedlerhof 3, 97348 Rödelsee",
+          },
+          {
+            date: "Sa., 29. Mai",
+            time: "18:00 – 23:00 Uhr",
+            city: "Volkach",
+            venue: "Volkacher Lebensart, Bühne: Weingut Karl Müller",
+            address: "Zehntgasse, 97332 Volkach",
+          },
+          {
+            date: "Sa., 31. Juli",
+            time: "19:00 – 23:30 Uhr",
+            city: "Ochsenfurt",
+            venue: "Weinfest im historischen Stadtgraben",
+            address: "97199 Ochsenfurt",
+          },
+          {
+            date: "Sa., 28. August",
+            time: "19:00 – 23:30 Uhr",
+            city: "Nordheim am Main",
+            venue: "Sommerweinfest, Weingut Am Vögelein",
+            address: "97334 Nordheim am Main",
+          },
+          {
+            date: "Sa., 04. September",
+            time: "19:00 – 23:30 Uhr",
+            city: "Sommerach",
+            venue: "Erleben & Genießen, Weingut Galena",
+            address: "Turmstraße 11, 97334 Sommerach",
+          },
+        ],
+      },
+      {
         year: 2026,
         events: [
           {
             date: "Sa., 14. März",
             time: "ab 20:00 Uhr",
             city: "Bad Neustadt an der Saale",
-            venue: "Honky Tonk , La Cucina di Francesco",
+            venue: "Honky Tonk, La Cucina di Francesco",
             address: "Marktplatz 2-4, 97616 Bad Neustadt an der Saale",
           },
           {
@@ -192,7 +253,7 @@ export const content = {
             address: "Ritterstraße 5a, 97318 Kitzingen",
           },
           {
-            date: "Mi., 01. Mai",
+            date: "Do., 01. Mai",
             time: "12:00 – 17:00 Uhr",
             city: "Nordheim",
             venue: "Tag der Inselweinmacher, DIVINO Innenhof",
