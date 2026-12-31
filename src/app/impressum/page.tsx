@@ -21,10 +21,6 @@ export default function Impressum() {
               </p>
               <p>
                 Gerd &quot;Benno&quot; Hofmann
-                <br />
-                [Adresse ergänzen]
-                <br />
-                [Postleitzahl und Stadt]
               </p>
             </div>
           </section>
