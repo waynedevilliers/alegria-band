@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Impressum | Alegría!',
@@ -19,7 +20,7 @@ export default function Impressum() {
                 <strong>Verantwortlich für den Inhalt:</strong>
               </p>
               <p>
-                Gerd "Benno" Hofmann
+                Gerd &quot;Benno&quot; Hofmann
                 <br />
                 [Adresse ergänzen]
                 <br />
@@ -79,9 +80,9 @@ export default function Impressum() {
         </div>
 
         <div className="mt-12 border-t border-sand/50 pt-8">
-          <a href="/" className="inline-flex items-center gap-2 text-sangria hover:underline">
+          <Link href="/" className="inline-flex items-center gap-2 text-sangria hover:underline">
             ← Zur Startseite
-          </a>
+          </Link>
         </div>
       </div>
     </main>
