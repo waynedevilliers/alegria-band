@@ -13,12 +13,14 @@ State on 2027-01-01: open pull requests, in merge order:
 
 1. #7 privacy: local video thumbnails, Datenschutz text
 2. #8 security headers (builds on #7)
-3. #10 accessibility checks and fixes, PR template (builds on #8)
-4. #11 structured data (independent)
-5. #9 dependency updates, CI on Node 22, Dependabot. Before merging,
+3. #9 dependency updates, CI on Node 22, Dependabot. Before merging,
    switch the required status checks on `main` from `build (20.x)` to
    `build` and `audit`.
-6. This pull request: CLAUDE.md, agents, docs.
+4. #10 accessibility checks and fixes, PR template (builds on #8; needs
+   Node 22 from #9)
+5. #11 structured data (independent). Open question: separate pages per
+   Termin, which Google needs for event rich results.
+6. #12: CLAUDE.md, agents, docs.
 
 ## Waiting on the band
 
