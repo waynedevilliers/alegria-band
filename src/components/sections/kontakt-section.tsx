@@ -45,7 +45,7 @@ export function KontaktSection() {
                 <div className="space-y-6">
                   {/* Email */}
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cream/70 mb-2">
+                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cream mb-2">
                       {content.contact.emailLabel}
                     </p>
                     <a
@@ -58,7 +58,7 @@ export function KontaktSection() {
 
                   {/* Phone */}
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cream/70 mb-2">
+                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cream mb-2">
                       {content.contact.phoneLabel}
                     </p>
                     <a
