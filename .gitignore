@@ -38,3 +38,6 @@ yarn-error.log*
 *~
 .vercel
 public/Videos/
+
+# Agent reports (local only)
+docs/reviews/

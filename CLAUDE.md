@@ -1,141 +1,109 @@
-# CLAUDE.md
+@AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+# Project notes for Claude (Alegría!)
 
-## Project Overview
+One-page website of Alegría!, a live band from Nordheim am Main (Latin,
+Gipsy and Pop in an acoustic sound). German only, "Sie" form. Live at
+https://alegria-band.de, hosted on Vercel. Visitors are often on a phone,
+and some on old computers.
 
-**Alegría!** is a bilingual (German/English) one-page website for a live band from Nordheim am Main, Germany. The site showcases the band's music, members, videos, and provides booking contact information.
+## Documentation
 
-- **Stack**: Next.js 16, React 18, TypeScript 7, Tailwind CSS 3
-- **Deployment**: Static site with no backend or database
-- **Key Features**: Bilingual content, YouTube embed gallery, photo lightbox, smooth scrolling navigation
+- At the start of every session read "Start here" in `docs/REMAINING.md`:
+  where the work stands, what the band still has to answer, next steps.
+- Read `docs/DECISIONS.md` before changing design, colours, fonts, page
+  structure, privacy, security or browser support. Do not undo a recorded
+  decision unless the owner asks. A new decision gets an entry there in the
+  same commit.
+- Update `docs/REMAINING.md` at the end of every task.
 
-## Development Commands
+## Stack
+
+- Next.js 16 (App Router) with `output: 'export'`: a static site, no
+  server code runs for visitors. React 18, Tailwind CSS 4, TypeScript.
+- TypeScript: `typescript` is an alias for `@typescript/typescript6` (for
+  ESLint and the Next.js build); `tsc` (`npm run typecheck`) is TypeScript 7
+  from `@typescript/native`. See DECISIONS.
+- Older browsers: `browserslist` in package.json and
+  `@csstools/postcss-cascade-layers` in postcss.config.mjs. See DECISIONS.
+- Security headers live in `vercel.json` (Next.js `headers()` does not
+  apply to a static export).
+
+## Structure
+
+```
+src/app/page.tsx              the one page: all sections in order
+src/app/layout.tsx            fonts, metadata, JSON-LD
+src/app/impressum, datenschutz legal pages
+src/components/sections/      one component per section
+src/components/               shared components (navbar, lite-youtube, ...)
+src/data/content.ts           ALL texts and facts (one source of truth)
+src/lib/structured-data.ts    JSON-LD built from content.ts
+e2e/                          Playwright tests
+public/images/                images (video thumbnails are stored here too)
+```
+
+## Commands
 
 ```bash
-# Install dependencies
-npm install
-
-# Development server (runs on http://localhost:3000)
-npm run dev
-
-# Production build
-npm build
-
-# Start production server
-npm start
-
-# Lint code (ESLint with Next.js config)
-npm run lint
-
-# Type checking
-npx tsc --noEmit
+npm run dev          # http://localhost:3000
+npm run build        # static export to out/
+npm run typecheck
+npm run lint -- --max-warnings=0
+npm run test:e2e     # Playwright, starts the dev server itself
 ```
 
-## Project Structure
+- Node 22 (`.nvmrc`). The machine default is Node 20; `nvm use` does not
+  carry over between shell commands, so put it in the same command:
+  `source ~/.nvm/nvm.sh && nvm use >/dev/null && npm run build`.
+- Install packages with the default Node 20 (npm 11). npm 10 (Node 22)
+  drops the `libc` lines from package-lock.json. After any install check:
+  `git diff package-lock.json | grep -c '^-.*"libc"'` must be 0.
+- Never run `npm ci` while a dev server is running (it deletes
+  node_modules under it). Stop a server by its pid
+  (`ss -ltnp | grep :3000`), never with `pkill -f`.
 
-```
-src/
-├── app/
-│   ├── layout.tsx         # Root layout with metadata
-│   ├── page.tsx           # Main single-page application (all sections)
-│   └── globals.css        # Global styles and Tailwind directives
-├── components/
-│   ├── language-toggle.tsx    # Language switcher (DE/EN)
-│   ├── lite-youtube.tsx       # Lazy-loading YouTube embed wrapper
-│   └── photo-lightbox.tsx     # Full-screen image gallery with keyboard nav
-└── data/
-    └── content.ts         # All text content (bilingual strings)
+## Rules
 
-public/
-└── images/               # Static image assets
+- Content: texts, dates, contact details only in `src/data/content.ts`.
+  Components read from there. Every fact is typed once.
+- Termine: each event needs `date` ("Sa., 20. März"), `time`, `city`,
+  `venue`, `address`. The weekday must match the date;
+  `e2e/termine-data.spec.ts` checks it. Newest year first.
+- Design: keep colours, fonts and layout unless the owner asks. Use the
+  colour tokens in `src/app/globals.css`. No emojis in the UI.
+- Accessibility: one h1 per visible layout, contrast at least 4.5:1, text
+  links underlined, accessible names contain the visible label.
+  `e2e/a11y.spec.ts` (axe) must pass.
+- Privacy (DSGVO/TDDDG): no request to another server before consent. The
+  only outside content is YouTube, loaded after a click on play; the
+  thumbnails are local. `e2e/privacy.spec.ts` checks it. A new service,
+  font, embed or script is not done until the Datenschutz text covers it
+  and `vercel.json` allows it.
+- No cookie banner: the site sets no cookies and stores nothing. Adding
+  analytics or anything that stores data changes that; ask first.
+- Dependencies: exact versions (`.npmrc`), at least two weeks old, a reason
+  for each new one. `npm audit --omit=dev` must find nothing.
 
-Configuration files:
-- tailwind.config.ts      # Custom color palette, fonts, shadows
-- tsconfig.json          # TypeScript configuration with @ path alias
-- .eslintrc.json         # ESLint extends next/core-web-vitals
-- next.config.js/mjs     # Next.js configuration
-- postcss.config.mjs      # PostCSS with Tailwind/Autoprefixer
-```
+## Git
 
-## Architecture & Key Patterns
+- Feature branches only (`feat/`, `fix/`, `chore/`, `docs/`, `test/`),
+  Conventional Commits. `main` is protected: pull request and passing CI
+  required, no direct or force pushes, also for admins.
+- Pull `main` before creating a branch. Merge `main` into a pushed branch,
+  do not rebase it.
+- Every pull request: the template's definition of done, screenshots at
+  375px and 1440px for visual changes.
+- Vercel builds a preview for every branch; production deploys from
+  `main` only.
 
-### Single-Page Application
-All content lives in `src/app/page.tsx` as a single component with multiple sections anchored by id (hero, about, band, videos, photos, contact). This is intentional for a portfolio-style marketing site.
+## Agents
 
-### Bilingual Content System
-- Language state managed via `useState<Language>("de")` in the root page component
-- All text lives in `src/data/content.ts` organized by section and language
-- Language switching recalculates display strings via `useMemo` to avoid re-renders
-- Add new strings by extending the `content` object with both language variants
+In `.claude/agents/`, read only, each writes one report to `docs/reviews/`
+(git-ignored).
 
-**To add a new section with bilingual text:**
-1. Add entry to `src/data/content.ts` with `de` and `en` keys
-2. Reference it in `page.tsx` via `t.sectionName.key`
-3. Language toggle will automatically make it available in both languages
-
-### Component Patterns
-
-**LanguageToggle** — Stateless button group that accepts current language and onChange callback. Used in the fixed header.
-
-**LiteYouTube** — Lazy-loads iframe on click to avoid unnecessary requests. Fetches thumbnail from YouTube's CDN, replaces with embed on activation.
-
-**PhotoLightbox** — Full-screen overlay gallery with keyboard navigation (arrow keys to navigate, ESC to close). Works with modulo arithmetic to loop through images.
-
-### Styling Approach
-- **Framework**: Tailwind CSS with custom color palette
-- **Colors**: Sangria, clay, terracotta, cream, sand, ink (defined in `tailwind.config.ts`)
-- **Fonts**: Georgia serif for display headings, system sans-serif for body
-- **Shadows**: Custom `shadow-glow` for cards (rgba sangria with 0.28 opacity)
-- **Responsive**: Breakpoints at 1024px (lg), 768px (md), and 640px (sm) — TailwindCSS defaults
-
-No CSS modules or scoped styles — all Tailwind utility classes.
-
-### Performance Considerations
-- **Image loading**: Images under the fold use `loading="lazy"` to defer requests
-- **Hero image**: Uses `priority` and is set as `fill` for responsive sizing
-- **YouTube**: Lazy embedded only when user clicks play button
-- **Smooth scrolling**: `scroll-behavior: smooth` in globals.css
-
-## Adding Content
-
-### New Band Member
-Edit `src/data/content.ts`:
-```typescript
-{
-  name: "Member Name",
-  role: { de: "Instrument, Role", en: "Instrument, Role" },
-  imageAlt: "Member Name description",
-}
-```
-Image references the shared `heroImage` — update actual images in the gallery array and map in the band section.
-
-### New Video
-Add YouTube ID to `content.videos.items` array in `src/data/content.ts`. LiteYouTube component handles the rest.
-
-### New Gallery Images
-Update the `galleryImages` array in `page.tsx`. Provide actual image paths and alt text. PhotoLightbox automatically uses these.
-
-## Color Palette (Tailwind)
-
-- **sangria** (#6c1f23) — Primary accent, used for dark backgrounds and borders
-- **clay** (#b4573f) — Warm accent for text highlights
-- **terracotta** (#c96d45) — Secondary warm tone
-- **cream** (#f5e8d5) — Light background, hero CTA button
-- **sand** (#ead7c1) — Lighter sand tone for hover states
-- **ink** (#28170f) — Dark text
-
-## Git Workflow
-
-Follow the global CLAUDE.md rules:
-- Work on feature branches (`feature/description`, `fix/description`)
-- Create PRs before merging
-- All commits should pass `npm run lint` and type checking
-- No direct commits to main
-
-## Known Limitations & Future Improvements
-
-- Gallery currently uses the same hero image for all items — should be updated with actual band photos
-- No animation library beyond Tailwind transforms
-- Contact form is email-only (mailto links)
-- No analytics or tracking implemented
+- reviewer: before every pull request, and for full audits.
+- datenschutz: after adding any service, embed, font or script, after
+  changing legal texts, and once a month.
+- seo: after changing texts, Termine or metadata, and once a month.
+- visual-checker: after layout or styling changes.
