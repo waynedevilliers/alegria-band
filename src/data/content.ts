@@ -368,6 +368,8 @@ export const content = {
     title: "Videos / Hörproben",
     intro: "Hier kann sich jeder mal einen akustischen Eindruck verschaffen – wir haben ein paar Stücke auf YouTube gestellt. Viel Spaß damit!",
     items: ["6YnFkUsx480", "bENOSunL23Y"],
+    consentNote: "Erst wenn Sie ein Video starten, wird es von YouTube geladen. Dabei werden Daten an YouTube (Google) übertragen.",
+    privacyLinkLabel: "Mehr dazu in der Datenschutzerklärung",
   },
   contact: {
     label: "Kontakt",
