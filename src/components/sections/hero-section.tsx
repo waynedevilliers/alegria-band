@@ -56,7 +56,7 @@ export function HeroSection() {
 
         {/* Text below image on mobile */}
         <div className="px-4 sm:px-0 mt-8 space-y-4">
-          <p className="inline-flex rounded-full border border-sangria/30 bg-sangria/10 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] md:tracking-[0.35em] text-sangria/75 w-fit">
+          <p className="inline-flex rounded-full border border-sangria/30 bg-sangria/10 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] md:tracking-[0.35em] text-sangria w-fit">
             Nordheim am Main, Germany
           </p>
           <h1 className="font-display text-5xl sm:text-6xl font-semibold tracking-tight text-ink leading-tight">

@@ -1,5 +1,3 @@
-'use client';
-
 import { HeroSection } from '@/components/sections/hero-section';
 import { IntroSection } from '@/components/sections/intro-section';
 import { RepertoireSection } from '@/components/sections/repertoire-section';
@@ -8,10 +6,17 @@ import { TermineSection } from '@/components/sections/termine-section';
 import { FotosSection } from '@/components/sections/fotos-section';
 import { VideosSection } from '@/components/sections/videos-section';
 import { KontaktSection } from '@/components/sections/kontakt-section';
+import { structuredDataJson } from '@/lib/structured-data';
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-cream text-ink">
+      <script
+        type="application/ld+json"
+        // Band and Termine for search engines, on the page that shows the
+        // Termine; built from src/data/content.ts
+        dangerouslySetInnerHTML={{ __html: structuredDataJson() }}
+      />
       <HeroSection />
 
       <section
@@ -45,7 +50,7 @@ export default function Home() {
               Datenschutz
             </a>
           </nav>
-          <p className="text-sm text-ink/60">
+          <p className="text-sm text-ink/70">
             © {new Date().getFullYear()} Alegría! Band. Alle Rechte vorbehalten.
           </p>
         </div>
