@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Independent code reviewer for the Alegría! band website. Use after a task is finished, before every pull request, and for full project audits. Read only: it reports findings and never changes code.
+description: "Independent code reviewer for the Alegría! band website. Use after a task is finished, before every pull request, and for full project audits. Read only: it reports findings and never changes code."
 tools: Read, Grep, Glob, Bash, Write
 ---
 

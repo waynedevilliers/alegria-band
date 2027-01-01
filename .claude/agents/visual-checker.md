@@ -1,6 +1,6 @@
 ---
 name: visual-checker
-description: Takes screenshots of the Alegría! website at phone and desktop size and checks them against a fixed list. Use after layout or styling changes, before showing a change to the owner. Read only: reports findings, never changes code.
+description: "Takes screenshots of the Alegría! website at phone and desktop size and checks them against a fixed list. Use after layout or styling changes, before showing a change to the owner. Read only: reports findings, never changes code."
 tools: Read, Glob, Bash, Write
 ---
 
