@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Playfair_Display, Lato } from 'next/font/google';
 import { Navbar } from '@/components/navbar';
+import { structuredDataJson } from '@/lib/structured-data';
 import './globals.css';
 
 const playfair = Playfair_Display({
@@ -56,6 +57,11 @@ export default function RootLayout({
   return (
     <html lang="de" className={`${playfair.variable} ${lato.variable}`}>
       <body className="font-sans">
+        <script
+          type="application/ld+json"
+          // Band and Termine for search engines; built from src/data/content.ts
+          dangerouslySetInnerHTML={{ __html: structuredDataJson() }}
+        />
         <Navbar />
         {children}
       </body>
