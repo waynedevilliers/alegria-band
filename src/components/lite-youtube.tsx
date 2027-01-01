@@ -22,10 +22,12 @@ export function LiteYouTube({ id, title }: { id: string; title: string }) {
           type="button"
           onClick={() => setActive(true)}
           className="relative aspect-video w-full overflow-hidden text-left"
-          aria-label={title}
+          aria-label={`Video abspielen: ${title}`}
         >
           <Image
-            src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+            // Stored on our own server so no request reaches YouTube (Google)
+            // before the visitor clicks play.
+            src={`/images/video_thumbnails/${id}.jpg`}
             alt={title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
