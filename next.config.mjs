@@ -2,13 +2,7 @@
 const nextConfig = {
   output: 'export',
   images: {
-    unoptimized: true,
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'i.ytimg.com'
-      }
-    ]
+    unoptimized: true
   },
   turbopack: {
     root: './'
