@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@csstools/postcss-cascade-layers": "5.0.2",
+    "@csstools/postcss-cascade-layers": "6.0.2",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.20.8",
