@@ -25,7 +25,7 @@ export function VideosSection() {
             />
           ))}
         </div>
-        <p className="mt-4 text-sm text-ink/60">
+        <p className="mt-4 text-sm text-ink/70">
           {content.videos.consentNote}{' '}
           <Link href="/datenschutz" className="text-sangria hover:underline">
             {content.videos.privacyLinkLabel}
