@@ -77,14 +77,22 @@ export function eventDates(
 }
 
 /**
- * "Aussiedlerhof 3, 97348 Rödelsee" -> PostalAddress. The part with the
- * five-digit postcode gives postcode and town; the rest is the street.
+ * "Aussiedlerhof 3, 97348 Rödelsee" -> PostalAddress. A five-digit postcode
+ * anywhere in the text gives postcode and town (the town runs to the next
+ * comma); the text before and after it is the street.
  */
 export function postalAddress(address: string) {
-  const parts = address.split(',').map((part) => part.trim()).filter(Boolean);
-  const townPart = parts.find((part) => /^\d{5} /.test(part));
-  const [, postalCode, addressLocality] = townPart?.match(/^(\d{5}) (.+)$/) ?? [];
-  const street = parts.filter((part) => part !== townPart).join(', ');
+  const match = address.match(/(?:^|[\s,])(\d{5})\s+([^,]+)/);
+  const postalCode = match?.[1];
+  const addressLocality = match?.[2]?.trim();
+  const street = match
+    ? [address.slice(0, match.index), address.slice((match.index ?? 0) + match[0].length)]
+        .join(',')
+        .split(',')
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .join(', ')
+    : address.trim();
   return {
     '@type': 'PostalAddress',
     ...(street && { streetAddress: street }),

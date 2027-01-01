@@ -57,6 +57,29 @@ test.describe('Structured data: addresses', () => {
       addressLocality: 'Würzburg',
     });
   });
+
+  test('postcode inside a part, after the street', () => {
+    expect(
+      postalAddress('Sachsenhäuser Ufer, Untermainbrücke, Tiefkai (Eiserner Steg) 60594 Frankfurt am Main')
+    ).toEqual({
+      '@type': 'PostalAddress',
+      streetAddress: 'Sachsenhäuser Ufer, Untermainbrücke, Tiefkai (Eiserner Steg)',
+      postalCode: '60594',
+      addressLocality: 'Frankfurt am Main',
+      addressCountry: 'DE',
+    });
+  });
+
+  test('every Termin address has a postcode and town', () => {
+    for (const { events } of content.termine.years) {
+      for (const event of events) {
+        expect(postalAddress(event.address), event.address).toMatchObject({
+          postalCode: expect.stringMatching(/^\d{5}$/),
+          addressLocality: expect.any(String),
+        });
+      }
+    }
+  });
 });
 
 test('the home page has the band and every Termin as JSON-LD', async ({ page }) => {
@@ -74,5 +97,12 @@ test('the home page has the band and every Termin as JSON-LD', async ({ page }) 
   for (const event of events) {
     expect(event.startDate, JSON.stringify(event)).toMatch(/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:00[+-]\d{2}:\d{2})?$/);
     expect(event).toMatchObject({ performer: { '@id': 'https://alegria-band.de/#band' } });
+  }
+});
+
+test('the legal pages carry no event data', async ({ page }) => {
+  for (const path of ['/impressum', '/datenschutz']) {
+    await page.goto(path);
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
   }
 });
