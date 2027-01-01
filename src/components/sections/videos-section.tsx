@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { content } from '@/data/content';
 import { LiteYouTube } from '@/components/lite-youtube';
 
@@ -16,14 +17,21 @@ export function VideosSection() {
 
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-6 md:grid-cols-2">
-          {content.videos.items.map((videoId) => (
+          {content.videos.items.map((videoId, index) => (
             <LiteYouTube
               key={videoId}
               id={videoId}
-              title={`${content.videos.title} ${videoId}`}
+              title={`Alegría! Video ${index + 1}`}
             />
           ))}
         </div>
+        <p className="mt-4 text-sm text-ink/70">
+          {content.videos.consentNote}{' '}
+          <Link href="/datenschutz" className="text-sangria underline underline-offset-2">
+            {content.videos.privacyLinkLabel}
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );

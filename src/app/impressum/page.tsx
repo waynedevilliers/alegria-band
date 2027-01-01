@@ -30,13 +30,13 @@ export default function Impressum() {
             <div className="mt-4 space-y-2">
               <p>
                 <strong>E-Mail:</strong>{' '}
-                <a href="mailto:benno-hofmann@t-online.de" className="text-sangria hover:underline">
+                <a href="mailto:benno-hofmann@t-online.de" className="text-sangria underline underline-offset-2">
                   benno-hofmann@t-online.de
                 </a>
               </p>
               <p>
                 <strong>Telefon:</strong>{' '}
-                <a href="tel:+491713175725" className="text-sangria hover:underline">
+                <a href="tel:+491713175725" className="text-sangria underline underline-offset-2">
                   0171 / 31 75 72 5
                 </a>
               </p>

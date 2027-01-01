@@ -50,7 +50,7 @@ export default function Home() {
               Datenschutz
             </a>
           </nav>
-          <p className="text-sm text-ink/60">
+          <p className="text-sm text-ink/70">
             © {new Date().getFullYear()} Alegría! Band. Alle Rechte vorbehalten.
           </p>
         </div>
