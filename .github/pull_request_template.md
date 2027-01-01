@@ -14,7 +14,7 @@
 - [ ] Screenshots at phone (375px) and desktop (1440px) size for every visual change, or: no visual change
 - [ ] Colours, fonts and layout unchanged unless the band asked
 - [ ] No request to another server before consent; the Datenschutz text covers any new service
-- [ ] Content (dates, contact details, texts) changed only in `src/data/content.ts`
+- [ ] Shared site content (dates, contact details, texts) changed only in `src/data/content.ts`; Impressum and Datenschutz text is edited in its own page file
 
 ## Screenshots
 
