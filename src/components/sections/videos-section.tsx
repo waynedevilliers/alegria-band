@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { content } from '@/data/content';
 import { LiteYouTube } from '@/components/lite-youtube';
 
@@ -24,6 +25,13 @@ export function VideosSection() {
             />
           ))}
         </div>
+        <p className="mt-4 text-sm text-ink/60">
+          {content.videos.consentNote}{' '}
+          <Link href="/datenschutz" className="text-sangria hover:underline">
+            {content.videos.privacyLinkLabel}
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );
