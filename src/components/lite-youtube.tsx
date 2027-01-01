@@ -22,7 +22,7 @@ export function LiteYouTube({ id, title }: { id: string; title: string }) {
           type="button"
           onClick={() => setActive(true)}
           className="relative aspect-video w-full overflow-hidden text-left"
-          aria-label={title}
+          aria-label={`Video abspielen: ${title}`}
         >
           <Image
             // Stored on our own server so no request reaches YouTube (Google)

@@ -23,11 +23,11 @@ export default function Datenschutz() {
               <p>
                 Verantwortlich für die Datenverarbeitung auf dieser Website ist Gerd &quot;Benno&quot; Hofmann
                 (siehe{' '}
-                <Link href="/impressum" className="text-sangria hover:underline">
+                <Link href="/impressum" className="text-sangria underline underline-offset-2">
                   Impressum
                 </Link>
                 ), E-Mail:{' '}
-                <a href="mailto:benno-hofmann@t-online.de" className="text-sangria hover:underline">
+                <a href="mailto:benno-hofmann@t-online.de" className="text-sangria underline underline-offset-2">
                   benno-hofmann@t-online.de
                 </a>
                 .
@@ -62,7 +62,7 @@ export default function Datenschutz() {
                 Dabei können Daten in die USA übertragen werden. Vercel ist nach dem EU-US Data Privacy
                 Framework zertifiziert; für diese Übermittlung besteht damit ein Angemessenheitsbeschluss der
                 EU-Kommission (Art. 45 DSGVO). Weitere Informationen:{' '}
-                <a href="https://vercel.com/legal/privacy-notice" className="text-sangria hover:underline">
+                <a href="https://vercel.com/legal/privacy-notice" className="text-sangria underline underline-offset-2">
                   Datenschutzhinweise von Vercel
                 </a>
                 .
@@ -104,7 +104,7 @@ export default function Datenschutz() {
                 Rechtsgrundlage ist Ihre Einwilligung durch das Starten des Videos (Art. 6 Abs. 1 lit. a DSGVO,
                 § 25 Abs. 1 TDDDG). Wenn Sie kein Video starten, werden keine Daten an YouTube übertragen.
                 Weitere Informationen:{' '}
-                <a href="https://policies.google.com/privacy" className="text-sangria hover:underline">
+                <a href="https://policies.google.com/privacy" className="text-sangria underline underline-offset-2">
                   Datenschutzerklärung von Google
                 </a>
                 .
@@ -131,7 +131,7 @@ export default function Datenschutz() {
                 (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20
                 DSGVO) und Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Eine erteilte Einwilligung können
                 Sie jederzeit für die Zukunft widerrufen. Wenden Sie sich dazu an{' '}
-                <a href="mailto:benno-hofmann@t-online.de" className="text-sangria hover:underline">
+                <a href="mailto:benno-hofmann@t-online.de" className="text-sangria underline underline-offset-2">
                   benno-hofmann@t-online.de
                 </a>
                 .
